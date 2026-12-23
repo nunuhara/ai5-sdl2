@@ -61,6 +61,7 @@ jobs:
         uses: msys2/setup-msys2@v2
         with:
           update: true
+          msystem: ucrt64
           install: >-
             base-devel
             git
@@ -68,13 +69,13 @@ jobs:
             diffutils
             vim
             zip
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-meson
-            mingw-w64-x86_64-pkg-config
-            mingw-w64-x86_64-SDL2
-            mingw-w64-x86_64-SDL2_ttf
-            mingw-w64-x86_64-libpng
-            mingw-w64-x86_64-libsndfile
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-meson
+            mingw-w64-ucrt-x86_64-pkg-config
+            mingw-w64-ucrt-x86_64-sdl2-compat
+            mingw-w64-ucrt-x86_64-sdl2-ttf
+            mingw-w64-ucrt-x86_64-libpng
+            mingw-w64-ucrt-x86_64-libsndfile
 
       - name: Cache FFmpeg
         id: cache-ffmpeg
@@ -101,7 +102,7 @@ jobs:
             --disable-doc \
             --extra-libs=-static \
             --extra-cflags=--static \
-            --prefix=/mingw64
+            --prefix=/ucrt64
           make -j$(nproc)
           mkdir destdir
           DESTDIR=destdir make install
@@ -122,9 +123,9 @@ jobs:
 
       - name: Copy licenses
         run: |
-          ls /mingw64/share/licenses
+          ls /ucrt64/share/licenses
           mkdir dist
-          cp -r /mingw64/share/licenses dist/
+          cp -r /ucrt64/share/licenses dist/
           cp fonts/*.license dist/licenses/
 
       - name: Package
